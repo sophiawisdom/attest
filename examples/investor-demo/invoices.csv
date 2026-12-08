@@ -1,0 +1,6 @@
+month,customer,kind,status,amount_usd
+2026-10,Amber,subscription,settled,800
+2026-10,Blue,subscription,settled,550
+2026-10,Cyan,subscription,refunded,400
+2026-10,Denim,setup,settled,600
+2026-10,Ecru,subscription,pending,250
