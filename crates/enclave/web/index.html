@@ -285,9 +285,7 @@ function landing() {
   $("#who").innerHTML = "";
   $("#app").innerHTML = `<div class="hero">
     <h1>Prove it without showing it.</h1>
-    <p class="lead">Say you want investors to check the claims in your deck. Your ARR, who your customers are, where your team worked. You want them to get answers without taking home copies of your contracts, inbox, or personnel files.</p>
-    <p class="lead">With Attest, you run an AI agent in an AWS Nitro Enclave and connect the systems you want it to read. Investors ask their own questions. You approve each question, review the agent’s answer, and decide whether to release it.</p>
-    <p class="lead" style="font-size:15px">Each released answer comes with a signed certificate. Investors can check which agent and model produced it and whether the wording changed. You choose the sources, and the model provider you approve receives the information the agent reads.</p>
+    <p class="lead">Say you want to prove to investors that everything you claim in your deck is true -- your ARR, customers, employee backgrounds -- without giving them information you know they'll leak. With Attest, you can set up an AI agent in an AWS Nitro Enclave, give it access to all your systems, then let investors ask whatever questions they want. They'll only be able to see the answers you choose to reveal. The investors can have confidence the answers are real because they can see that you didn't let the AI agent respond. A simple demo is available on the site, and the source code and explanations for agents are available on the site for you to make your own version.</p>
     <div id="created">${S.info && S.info.open === false
       ? `<div class="stack"><p class="small muted">This server is private: only its operator starts sessions. Anyone the operator sends a session link to can take part.</p>
         <input type="text" class="secret" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore id="opKey" placeholder="Operator key" autocomplete="off" style="max-width:320px">${startButtons()}</div>`
