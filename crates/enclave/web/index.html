@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>attest</title>
+<title>Attest · Prove it without showing it.</title>
 <link rel="alternate" type="text/markdown" href="/agents.md" title="Guide for agents">
 <style>
 :root {
@@ -165,6 +165,9 @@ details > summary { cursor: pointer; color: var(--ink-2); }
 .pinned { position: sticky; top: 0; z-index: 10; }
 .pinned .top { position: static; }
 .testbanner { background: var(--warn-soft); color: color-mix(in srgb, var(--warn) 75%, var(--ink)); border-bottom: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); padding: 6px 16px; font-size: 13px; text-align: center; }
+#demo { margin-top: 24px; }
+#demo > :not(summary), #demo details > :not(summary) { margin-top: 10px; }
+#demo summary { cursor: pointer; }
 </style>
 </head>
 <body>
@@ -282,26 +285,36 @@ function landing() {
   $("#who").innerHTML = "";
   $("#app").innerHTML = `<div class="hero">
     <h1>Prove it without showing it.</h1>
-    <p class="lead">You want to prove something to someone without handing over your information. Give an AI agent access to all of it (code, Slack, email, bank accounts, any API) inside a sealed, verifiable machine. They ask it questions. Every answer comes to you first, and goes out only if you release it.</p>
-    <p class="lead" style="font-size:15px">Nobody else sees your information: not the other party, and not whoever runs this server. Only the model provider you approve receives what the agent reads.</p>
-    <div class="steps3">
-      <div class="panel s"><b>1. Start a session</b><span class="muted small">Either side can start. Your session page shows a link to send the other party over a channel you already trust, such as Signal.</span></div>
-      <div class="panel s"><b>2. Connect and ask</b><span class="muted small">The auditee connects what the agent may look at. The auditor asks a question; the auditee accepts it and approves the model.</span></div>
-      <div class="panel s"><b>3. Release or decline</b><span class="muted small">The auditee reads each answer and everything the agent did first. Released answers come with a signed certificate; declined ones never leave.</span></div>
-    </div>
+    <p class="lead">Say you want investors to check the claims in your deck. Your ARR, who your customers are, where your team worked. You want them to get answers without taking home copies of your contracts, inbox, or personnel files.</p>
+    <p class="lead">With Attest, you run an AI agent in an AWS Nitro Enclave and connect the systems you want it to read. Investors ask their own questions. You approve each question, review the agent’s answer, and decide whether to release it.</p>
+    <p class="lead" style="font-size:15px">Each released answer comes with a signed certificate. Investors can check which agent and model produced it and whether the wording changed. You choose the sources, and the model provider you approve receives the information the agent reads.</p>
     <div id="created">${S.info && S.info.open === false
       ? `<div class="stack"><p class="small muted">This server is private: only its operator starts sessions. Anyone the operator sends a session link to can take part.</p>
         <input type="text" class="secret" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore id="opKey" placeholder="Operator key" autocomplete="off" style="max-width:320px">${startButtons()}</div>`
       : startButtons()}</div>
     ${S.info?.operator ? `<p class="small muted" id="notice">Operated by <b>${esc(S.info.operator)}</b>.</p>` : ""}
-    <div class="foot"><a href="/agents.md">Guide for agents</a><a href="https://github.com/sophiawisdom/attest" target="_blank" rel="noopener">Source on GitHub</a><a href="#" data-act="show-verify">Verify this service</a></div>
+    <details class="panel" id="demo">
+      <summary><b>Try the investor demo</b></summary>
+      <p class="muted">This walkthrough uses fictional billing records. Both views are yours to explore.</p>
+      <p><b>Investor’s question</b><br>How much subscription revenue was collected in October according to this export?</p>
+      <details><summary>See the founder’s records</summary>
+        <table class="prov"><thead><tr><th>Customer</th><th>Invoice</th><th>Amount</th></tr></thead>
+        <tbody><tr><td>Amber</td><td>Settled subscription</td><td>$800</td></tr><tr><td>Blue</td><td>Settled subscription</td><td>$550</td></tr><tr><td>Cyan</td><td>Refunded subscription</td><td>$400</td></tr><tr><td>Denim</td><td>Settled setup fee</td><td>$600</td></tr><tr><td>Ecru</td><td>Pending subscription</td><td>$250</td></tr></tbody></table>
+      </details>
+      <details><summary>Release the calculation and see the investor’s view</summary>
+        <p><b>$1,350</b> in settled subscription invoices in the October export.</p>
+        <p class="small muted">The signed calculation includes the filter and its result. The customer names stay in the export.</p>
+        <a href="https://github.com/sophiawisdom/attest/tree/main/examples/investor-demo" target="_blank" rel="noopener">Check the signed calculation</a>
+      </details>
+    </details>
+    <div class="foot"><a href="/agents.md">Guide for agents</a><a href="https://github.com/sophiawisdom/attest" target="_blank" rel="noopener">Source code</a><a href="https://github.com/sophiawisdom/attest/blob/main/SELF_HOSTING.md" target="_blank" rel="noopener">Run your own Attest</a><a href="#" data-act="show-verify">Verify this service</a></div>
     <div id="landingVerify"></div>
   </div>`;
 }
 function startButtons() {
   return `<div class="stack" style="gap:8px">
     <div class="row"><button class="btn primary big" data-act="create" data-role="auditee">Start a session</button></div>
-    <span class="faint small">The auditee starts the session: you connect the information, send the auditor their link, and decide which answers go out. Auditors: ask the auditee to start one and send you your link.</span></div>`;
+    <span class="faint small">If you own the records, start the session and share the investor’s link privately. If you’re asking the questions, ask the owner for an invitation.</span></div>`;
 }
 async function createSession(btn) {
   await busy(btn, async () => {
